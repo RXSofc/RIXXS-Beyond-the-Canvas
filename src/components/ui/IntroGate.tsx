@@ -41,12 +41,12 @@ export function IntroGate() {
       }`}
       style={{
         background:
-          "linear-gradient(180deg, #bfd8ee 0%, #e4d9f1 38%, #ebc5d8 72%, #f4ebdd 100%)",
+          "linear-gradient(180deg, #141A30 0%, #262040 42%, #3A2F47 74%, #57453A 100%)",
       }}
       role="dialog"
       aria-label="Enter RIXXS — Beyond the Canvas"
     >
-      <div className="intro-rise max-w-xl text-center text-[#4a3f5e]">
+      <div className="intro-rise max-w-xl text-center text-[#E9E1D2]">
         <p className="font-mono text-[10px] uppercase tracking-[0.42em] opacity-70">
           The Everdream
         </p>
@@ -67,7 +67,7 @@ export function IntroGate() {
         </p>
 
         {webglFailed ? (
-          <p className="mx-auto mt-8 max-w-md rounded-3xl border border-white/60 bg-white/40 px-5 py-4 text-sm leading-relaxed backdrop-blur">
+          <p className="mx-auto mt-8 max-w-md rounded-3xl border border-white/20 bg-[#12141F]/60 px-5 py-4 text-sm leading-relaxed backdrop-blur">
             This dream needs WebGL, and your browser could not provide
             it. Try a recent Chrome, Edge, Firefox, or Safari with
             hardware acceleration enabled.
@@ -76,7 +76,7 @@ export function IntroGate() {
           <div className="mt-10" aria-live="polite">
             <div
               aria-hidden
-              className="mx-auto h-px w-40 overflow-hidden bg-[#4a3f5e]/15"
+              className="mx-auto h-px w-40 overflow-hidden bg-[#E9E1D2]/15"
             >
               <div className="loading-drift h-full w-1/3 bg-[#b89b62]" />
             </div>
@@ -92,7 +92,7 @@ export function IntroGate() {
             <button
               type="button"
               onClick={enter}
-              className="rounded-full bg-[#4a3f5e] px-8 py-3.5 font-mono text-[11px] uppercase tracking-[0.3em] text-[#f4ebdd] shadow-[0_14px_36px_rgba(74,63,94,0.35)] transition-transform hover:scale-[1.03]"
+              className="rounded-full bg-[#E9E1D2] px-8 py-3.5 font-mono text-[11px] uppercase tracking-[0.3em] text-[#1A1C2A] shadow-[0_14px_36px_rgba(74,63,94,0.35)] transition-transform hover:scale-[1.03]"
             >
               Enter Experience
             </button>

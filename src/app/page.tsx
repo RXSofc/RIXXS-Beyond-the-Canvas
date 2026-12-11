@@ -29,7 +29,7 @@ export default function HomePage() {
           className="pointer-events-none absolute inset-0 z-[5]"
           style={{
             background:
-              "radial-gradient(ellipse 90% 70% at 50% 42%, transparent 55%, rgba(150,120,195,0.20) 100%), linear-gradient(180deg, rgba(216,189,145,0.10) 0%, transparent 32%, rgba(201,180,232,0.12) 100%)",
+              "radial-gradient(ellipse 90% 70% at 50% 42%, transparent 55%, rgba(10,10,24,0.42) 100%), linear-gradient(180deg, rgba(201,168,106,0.06) 0%, transparent 32%, rgba(20,16,40,0.28) 100%)",
           }}
         />
         <ExperienceOverlay />

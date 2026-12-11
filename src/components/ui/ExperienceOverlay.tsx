@@ -85,7 +85,7 @@ export function ExperienceOverlay() {
   return (
     <div
       ref={rootRef}
-      className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-between p-5 text-[#4a3f5e] sm:p-8"
+      className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-between p-5 text-[#E9E1D2] sm:p-8"
       style={{
         paddingBottom: "max(1.25rem, env(safe-area-inset-bottom))",
         paddingTop: "max(1.25rem, env(safe-area-inset-top))",
@@ -117,7 +117,7 @@ export function ExperienceOverlay() {
             onClick={toggleSound}
             aria-label={soundOn ? "Mute ambience" : "Play ambience"}
             aria-pressed={soundOn}
-            className="grid h-11 w-11 place-items-center rounded-full border border-white/50 bg-white/30 backdrop-blur-md transition-colors hover:bg-white/60"
+            className="grid h-11 w-11 place-items-center rounded-full border border-white/20 bg-[#12141F]/60 backdrop-blur-md transition-colors hover:bg-white/25"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="M11 5 6 9H3v6h3l5 4z" />
@@ -138,7 +138,7 @@ export function ExperienceOverlay() {
             type="button"
             onClick={cycleQuality}
             aria-label={`Visual quality: ${qualityTier}. Activate to change.`}
-            className="h-11 rounded-full border border-white/50 bg-white/30 px-3.5 font-mono text-[10px] uppercase tracking-[0.2em] backdrop-blur-md transition-colors hover:bg-white/60"
+            className="h-11 rounded-full border border-white/20 bg-[#12141F]/60 px-3.5 font-mono text-[10px] uppercase tracking-[0.2em] backdrop-blur-md transition-colors hover:bg-white/25"
           >
             {qualityTier}
           </button>
@@ -156,7 +156,7 @@ export function ExperienceOverlay() {
             data-ui
             aria-live="polite"
             onClick={inspectActive}
-            className="prompt-in pointer-events-auto min-h-11 rounded-full border border-white/55 bg-white/35 px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.26em] shadow-[0_8px_32px_rgba(140,110,190,0.2)] backdrop-blur-md transition-colors hover:bg-white/60"
+            className="prompt-in pointer-events-auto min-h-11 rounded-full border border-white/20 bg-[#12141F]/60 px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.26em] shadow-[0_8px_32px_rgba(140,110,190,0.2)] backdrop-blur-md transition-colors hover:bg-white/25"
           >
             {coarsePointer
               ? `Tap to ${activeDiscovery.prompt.toLowerCase()} · ${activeDiscovery.title}`
@@ -188,9 +188,9 @@ export function ExperienceOverlay() {
               <p className="font-mono text-[11px] uppercase tracking-[0.3em] opacity-75">
                 {coarsePointer ? "Swipe to journey" : "Scroll to journey"}
               </p>
-              <div className="mt-2.5 h-px w-44 bg-[#4a3f5e]/20 sm:w-56">
+              <div className="mt-2.5 h-px w-44 bg-[#E9E1D2]/20 sm:w-56">
                 <div
-                  className="h-px bg-[#4a3f5e]/80 transition-[width] duration-150"
+                  className="h-px bg-[#E9E1D2]/80 transition-[width] duration-150"
                   style={{ width: `${Math.round(journeyProgress * 100)}%` }}
                 />
               </div>
@@ -231,7 +231,7 @@ export function ExperienceOverlay() {
         <div
           data-intro
           data-ui
-          className="pointer-events-auto flex items-center gap-1 rounded-full border border-white/50 bg-white/30 p-1 font-mono text-[11px] uppercase tracking-[0.18em] shadow-[0_8px_32px_rgba(140,110,190,0.18)] backdrop-blur-md"
+          className="pointer-events-auto flex items-center gap-1 rounded-full border border-white/20 bg-[#12141F]/60 p-1 font-mono text-[11px] uppercase tracking-[0.18em] shadow-[0_8px_32px_rgba(140,110,190,0.18)] backdrop-blur-md"
           aria-label="Exploration mode"
         >
           <button
@@ -240,8 +240,8 @@ export function ExperienceOverlay() {
             onClick={requestCinematic}
             className={`rounded-full px-3.5 py-2.5 transition-colors ${
               mode === "cinematic"
-                ? "bg-white/75 font-semibold"
-                : "opacity-65 hover:bg-white/50"
+                ? "bg-white/20 font-semibold"
+                : "opacity-65 hover:bg-white/25"
             } disabled:cursor-default`}
           >
             Cinematic
@@ -252,8 +252,8 @@ export function ExperienceOverlay() {
             onClick={requestFreeRoam}
             className={`rounded-full px-3.5 py-2.5 transition-colors ${
               mode === "free-roam"
-                ? "bg-white/75 font-semibold"
-                : "opacity-65 hover:bg-white/50"
+                ? "bg-white/20 font-semibold"
+                : "opacity-65 hover:bg-white/25"
             } disabled:cursor-default`}
           >
             Free Roam

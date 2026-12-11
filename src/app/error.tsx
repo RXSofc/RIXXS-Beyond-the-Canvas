@@ -9,10 +9,10 @@ export default function ErrorPage({
 }) {
   return (
     <main
-      className="grid h-dvh w-full place-items-center px-6 text-[#4a3f5e]"
+      className="grid h-dvh w-full place-items-center px-6 text-[#E9E1D2]"
       style={{
         background:
-          "linear-gradient(180deg, #bfd8ee 0%, #e4d9f1 42%, #ebc5d8 74%, #f4ebdd 100%)",
+          "linear-gradient(180deg, #141A30 0%, #262040 42%, #3A2F47 74%, #57453A 100%)",
       }}
     >
       <div className="max-w-md text-center">
@@ -27,7 +27,7 @@ export default function ErrorPage({
         <button
           type="button"
           onClick={reset}
-          className="mt-8 rounded-full bg-[#4a3f5e] px-7 py-3 font-mono text-[11px] uppercase tracking-[0.28em] text-[#f4ebdd] transition-opacity hover:opacity-85"
+          className="mt-8 rounded-full bg-[#E9E1D2] px-7 py-3 font-mono text-[11px] uppercase tracking-[0.28em] text-[#1A1C2A] transition-opacity hover:opacity-85"
         >
           Re-enter the Everdream
         </button>

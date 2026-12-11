@@ -3,7 +3,6 @@
 import { useLayoutEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
-import { palette } from "@/lib/palette";
 import { mulberry32, range } from "@/lib/seeded-random";
 
 interface CloudFieldProps {
@@ -33,9 +32,9 @@ export function CloudField({ puffCount }: CloudFieldProps) {
           Math.sin(angle) * radius - 8,
         ),
         scale: new THREE.Vector3(
-          range(random, 2.2, 5.2),
-          range(random, 0.7, 1.35),
-          range(random, 1.6, 3.4),
+          range(random, 1.9, 4.2),
+          range(random, 1.15, 2.1),
+          range(random, 1.6, 3.2),
         ),
         rotationY: random() * Math.PI,
         tint: random(),
@@ -49,9 +48,9 @@ export function CloudField({ puffCount }: CloudFieldProps) {
     const matrix = new THREE.Matrix4();
     const quaternion = new THREE.Quaternion();
     const euler = new THREE.Euler();
-    const ivory = new THREE.Color(palette.ivory);
-    const pink = new THREE.Color(palette.cloudPink);
-    const lilac = new THREE.Color(palette.softLilac);
+    const ivory = new THREE.Color("#9AA3B8");
+    const pink = new THREE.Color("#5E657E");
+    const lilac = new THREE.Color("#454C66");
     const color = new THREE.Color();
 
     puffs.forEach((puff, index) => {
@@ -81,7 +80,7 @@ export function CloudField({ puffCount }: CloudFieldProps) {
         frustumCulled={false}
       >
         <sphereGeometry args={[1, 20, 14]} />
-        <meshStandardMaterial roughness={1} metalness={0} transparent opacity={0.92} />
+        <meshStandardMaterial roughness={1} metalness={0} transparent opacity={0.9} />
       </instancedMesh>
     </group>
   );

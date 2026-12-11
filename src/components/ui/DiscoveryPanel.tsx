@@ -6,7 +6,7 @@ import { locations } from "@/data/locations";
 import { useExperience } from "@/state/experience-context";
 
 const panelClass =
-  "panel-in pointer-events-auto max-h-[62dvh] w-[min(92vw,30rem)] overflow-y-auto rounded-[2rem] border border-white/55 bg-white/40 px-6 py-6 shadow-[0_18px_55px_rgba(140,110,190,0.28)] backdrop-blur-xl sm:px-8";
+  "panel-in pointer-events-auto max-h-[62dvh] w-[min(92vw,30rem)] overflow-y-auto rounded-[2rem] border border-white/20 bg-[#12141F]/60 px-6 py-6 shadow-[0_18px_55px_rgba(140,110,190,0.28)] backdrop-blur-xl sm:px-8";
 
 function Ornament() {
   return (
@@ -63,7 +63,7 @@ export function DiscoveryPanel() {
                 {profile.skills.map((skill) => (
                   <li
                     key={skill}
-                    className="rounded-full border border-[#4a3f5e]/20 bg-white/45 px-3 py-1 text-xs"
+                    className="rounded-full border border-[#E9E1D2]/20 bg-[#12141F]/60 px-3 py-1 text-xs"
                   >
                     {skill}
                   </li>
@@ -90,7 +90,7 @@ export function DiscoveryPanel() {
               {project.technologies.map((technology) => (
                 <li
                   key={technology}
-                  className="rounded-full border border-[#4a3f5e]/20 bg-white/45 px-3 py-1 text-xs"
+                  className="rounded-full border border-[#E9E1D2]/20 bg-[#12141F]/60 px-3 py-1 text-xs"
                 >
                   {technology}
                 </li>
@@ -102,7 +102,7 @@ export function DiscoveryPanel() {
               <img
                 src={project.image}
                 alt={`${project.title} preview`}
-                className="w-full rounded-2xl border border-white/60"
+                className="w-full rounded-2xl border border-white/20"
               />
             )}
             <div className="flex flex-wrap gap-2 pt-1">
@@ -111,7 +111,7 @@ export function DiscoveryPanel() {
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full bg-[#4a3f5e] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#f4ebdd] transition-opacity hover:opacity-85"
+                  className="rounded-full bg-[#E9E1D2] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#1A1C2A] transition-opacity hover:opacity-85"
                 >
                   Visit live world
                 </a>
@@ -121,7 +121,7 @@ export function DiscoveryPanel() {
                   href={project.repository}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full border border-[#4a3f5e]/35 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.2em] transition-colors hover:bg-white/60"
+                  className="rounded-full border border-[#E9E1D2]/35 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.2em] transition-colors hover:bg-white/25"
                 >
                   Repository
                 </a>
@@ -159,7 +159,7 @@ export function DiscoveryPanel() {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full bg-[#4a3f5e] px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.22em] text-[#f4ebdd] transition-opacity hover:opacity-85"
+                  className="rounded-full bg-[#E9E1D2] px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.22em] text-[#1A1C2A] transition-opacity hover:opacity-85"
                 >
                   {link.label}
                 </a>
@@ -190,7 +190,7 @@ export function DiscoveryPanel() {
                   ];
                 revisitDiscovery(prev);
               }}
-              className="grid h-11 w-11 place-items-center rounded-full border border-[#4a3f5e]/30 transition-colors hover:bg-white/65"
+              className="grid h-11 w-11 place-items-center rounded-full border border-[#E9E1D2]/30 transition-colors hover:bg-white/25"
             >
               ←
             </button>
@@ -202,7 +202,7 @@ export function DiscoveryPanel() {
                 const next = discoveredIds[(index + 1) % discoveredIds.length];
                 revisitDiscovery(next);
               }}
-              className="grid h-11 w-11 place-items-center rounded-full border border-[#4a3f5e]/30 transition-colors hover:bg-white/65"
+              className="grid h-11 w-11 place-items-center rounded-full border border-[#E9E1D2]/30 transition-colors hover:bg-white/25"
             >
               →
             </button>
@@ -211,7 +211,7 @@ export function DiscoveryPanel() {
         <button
           type="button"
           onClick={closeInspection}
-          className="rounded-full border border-[#4a3f5e]/30 px-5 py-2 font-mono text-[11px] uppercase tracking-[0.24em] transition-colors hover:bg-white/65"
+          className="rounded-full border border-[#E9E1D2]/30 px-5 py-2 font-mono text-[11px] uppercase tracking-[0.24em] transition-colors hover:bg-white/25"
         >
           Continue dreaming
         </button>
@@ -263,8 +263,8 @@ export function DiscoveryLog() {
                 onClick={() => revisitDiscovery(discovery.id)}
                 className={`flex w-full items-baseline justify-between gap-3 rounded-2xl border px-4 py-3 text-left transition-colors ${
                   found
-                    ? "border-white/60 bg-white/45 hover:bg-white/70"
-                    : "border-white/30 bg-white/15 opacity-55"
+                    ? "border-white/20 bg-[#12141F]/60 hover:bg-white/25"
+                    : "border-white/30 bg-[#12141F]/60 opacity-55"
                 }`}
               >
                 <span className="font-display text-base italic">
@@ -289,14 +289,14 @@ export function DiscoveryLog() {
         <button
           type="button"
           onClick={returnToAwakening}
-          className="rounded-full bg-[#4a3f5e] px-5 py-2 font-mono text-[11px] uppercase tracking-[0.22em] text-[#f4ebdd] transition-opacity hover:opacity-85"
+          className="rounded-full bg-[#E9E1D2] px-5 py-2 font-mono text-[11px] uppercase tracking-[0.22em] text-[#1A1C2A] transition-opacity hover:opacity-85"
         >
           Return to The Awakening
         </button>
         <button
           type="button"
           onClick={closeLog}
-          className="rounded-full border border-[#4a3f5e]/30 px-5 py-2 font-mono text-[11px] uppercase tracking-[0.22em] transition-colors hover:bg-white/65"
+          className="rounded-full border border-[#E9E1D2]/30 px-5 py-2 font-mono text-[11px] uppercase tracking-[0.22em] transition-colors hover:bg-white/25"
         >
           Close
         </button>

@@ -2,12 +2,12 @@
 
 @theme {
   /* Ethereal Pastel — mirrors src/lib/palette.ts */
-  --color-dream-lavender: #c9b4e8;
-  --color-cloud-pink: #ebc5d8;
-  --color-powder-blue: #bfd8ee;
-  --color-ivory: #f4ebdd;
-  --color-champagne: #d8bd91;
-  --color-soft-lilac: #e4d9f1;
+  --color-dream-lavender: #3a3358;
+  --color-cloud-pink: #4b3f55;
+  --color-powder-blue: #2e3a5c;
+  --color-ivory: #d8cdb8;
+  --color-champagne: #c9a86a;
+  --color-soft-lilac: #262040;
 
   --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   --font-heading: var(--font-cinzel), Cinzel, "Times New Roman", serif;
@@ -28,7 +28,7 @@ body {
     var(--color-cloud-pink) 48%,
     var(--color-dream-lavender) 100%
   );
-  color: #4a3f5e;
+  color: #e9e1d2;
   overflow: hidden;
 }
 

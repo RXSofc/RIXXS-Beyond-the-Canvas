@@ -18,8 +18,8 @@ export default function OpenGraphImage() {
           alignItems: "center",
           justifyContent: "center",
           background:
-            "linear-gradient(180deg, #BFD8EE 0%, #E4D9F1 42%, #EBC5D8 74%, #F4EBDD 100%)",
-          color: "#4A3F5E",
+            "linear-gradient(180deg, #141A30 0%, #262040 42%, #3A2F47 74%, #57453A 100%)",
+          color: "#E9E1D2",
           fontFamily: "Georgia, serif",
         }}
       >
@@ -32,7 +32,7 @@ export default function OpenGraphImage() {
             outline: "1px solid #D8BD91",
             outlineOffset: "10px",
             padding: "56px 84px",
-            background: "rgba(255,255,255,0.28)",
+            background: "rgba(10,12,24,0.35)",
           }}
         >
           <div style={{ fontSize: 26, letterSpacing: 14, opacity: 0.75 }}>
