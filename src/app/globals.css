@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  /* Ethereal Pastel — mirrors src/lib/palette.ts */
+  --color-dream-lavender: #c9b4e8;
+  --color-cloud-pink: #ebc5d8;
+  --color-powder-blue: #bfd8ee;
+  --color-ivory: #f4ebdd;
+  --color-champagne: #d8bd91;
+  --color-soft-lilac: #e4d9f1;
+
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-heading: var(--font-cinzel), Cinzel, "Times New Roman", serif;
+  --font-sans: var(--font-inter), Inter, ui-sans-system, system-ui, sans-serif;
+  --font-mono: var(--font-space-mono), "Space Mono", ui-monospace, monospace;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: linear-gradient(
+    180deg,
+    var(--color-powder-blue) 0%,
+    var(--color-cloud-pink) 48%,
+    var(--color-dream-lavender) 100%
+  );
+  color: #4a3f5e;
+  overflow: hidden;
+}
+
+/* The canvas fills the viewport; the world is the page. */
+canvas {
+  touch-action: none;
+}
+
+::selection {
+  background: var(--color-dream-lavender);
+  color: #fff;
+}
+
+/* ---- Part 7: one restrained transition language ---- */
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes prompt-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes intro-rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes loading-drift {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(330%); }
+}
+.panel-in { animation: panel-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.prompt-in { animation: prompt-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.intro-rise { animation: intro-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.loading-drift { animation: loading-drift 1.6s ease-in-out infinite; }
+
+/* Visible focus for keyboard visitors, in the dream's own gold. */
+:focus-visible {
+  outline: 2px solid #b89b62;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-in, .prompt-in, .intro-rise, .loading-drift { animation: none; }
+  * { transition-duration: 0.01ms !important; }
+}
