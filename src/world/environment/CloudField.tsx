@@ -46,11 +46,11 @@ export function CloudField({ puffCount }: CloudFieldProps) {
         transparent: true,
         depthWrite: false,
         uniforms: {
-          shadowColor: { value: new THREE.Color("#343A4E") },
-          midColor: { value: new THREE.Color("#5E657E") },
-          litColor: { value: new THREE.Color("#A8A4B8") },
+          shadowColor: { value: new THREE.Color("#454C66") },
+          midColor: { value: new THREE.Color("#7E86A0") },
+          litColor: { value: new THREE.Color("#C4BFD2") },
           rimColor: { value: new THREE.Color("#D89A70") },
-          fogColor: { value: new THREE.Color("#262040") },
+          fogColor: { value: new THREE.Color("#1B1830") },
         },
         vertexShader: /* glsl */ `
           varying vec2 vUv;
@@ -118,7 +118,7 @@ export function CloudField({ puffCount }: CloudFieldProps) {
             float billow = fbm(uv * vec2(5.0, 3.2) + vSeed * 43.7);
             float detail = fbm(uv * vec2(11.0, 7.0) - vSeed * 21.3);
             float density = shape * smoothstep(0.28, 0.78, billow * 0.72 + detail * 0.42);
-            float alpha = density * 0.62;
+            float alpha = density * 0.85;
             if (alpha < 0.004) discard;
 
             float topLight = clamp(uv.y * 0.75 + billow * 0.45, 0.0, 1.0);

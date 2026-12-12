@@ -26,7 +26,7 @@ import { TheOrigin } from "@/world/locations/the-origin/TheOrigin";
 export function EverdreamScene({ quality }: { quality: QualitySettings }) {
   return (
     <>
-      <fog attach="fog" args={[palette.softLilac, 26, 92]} />
+      <fog attach="fog" args={["#1B1830", 38, 145]} />
       <SkyDome />
       <EverdreamLighting
         shadows={quality.shadows}

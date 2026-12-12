@@ -6,9 +6,9 @@
  * CSS mirrors these as Tailwind tokens in globals.css.
  */
 export const palette = {
-  dreamLavender: "#3A3358",
-  cloudPink: "#4B3F55",
-  powderBlue: "#2E3A5C",
+  dreamLavender: "#4A3F66",
+  cloudPink: "#5C4A5E",
+  powderBlue: "#3A4A72",
   ivory: "#D8CDB8",
   champagne: "#C9A86A",
   softLilac: "#262040",
