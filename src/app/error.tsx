@@ -2,7 +2,7 @@
 
 /** Production error boundary: the dream stumbles gracefully, never blank. */
 export default function ErrorPage({
-  reset,
+  error,
 }: {
   error: Error & { digest?: string };
   reset: () => void;
@@ -24,9 +24,13 @@ export default function ErrorPage({
           The dream flickered for a moment. Nothing is lost — step back
           in and The Awakening will be exactly where you left it.
         </p>
+        <p className="mt-4 font-mono text-[10px] leading-relaxed opacity-50">
+          {error.message}
+          {error.digest ? ` · ${error.digest}` : ""}
+        </p>
         <button
           type="button"
-          onClick={reset}
+          onClick={() => window.location.reload()}
           className="mt-8 rounded-full bg-[#E9E1D2] px-7 py-3 font-mono text-[11px] uppercase tracking-[0.28em] text-[#1A1C2A] transition-opacity hover:opacity-85"
         >
           Re-enter the Everdream
