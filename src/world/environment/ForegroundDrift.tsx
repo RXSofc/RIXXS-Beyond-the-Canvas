@@ -107,10 +107,10 @@ export function ForegroundDrift() {
       >
         <sphereGeometry args={[1, 18, 12]} />
         <meshStandardMaterial
-          color={palette.ivory}
+          color="#6E7690"
           roughness={1}
           transparent
-          opacity={0.62}
+          opacity={0.5}
           depthWrite={false}
         />
       </instancedMesh>

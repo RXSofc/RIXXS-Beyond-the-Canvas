@@ -39,7 +39,7 @@ export function ExplorationInput() {
       event.preventDefault();
       const unit = event.deltaMode === 1 ? 33 : 1; // lines -> pixels
       const pinch = event.ctrlKey ? 3.2 : 1; // trackpad pinch-zoom gesture
-      nudgeScroll(event.deltaY * unit * pinch * 0.00042);
+      nudgeScroll(event.deltaY * unit * pinch * 0.0003);
     };
 
     // ---- Keyboard ----
@@ -133,7 +133,7 @@ export function ExplorationInput() {
       touchY = touch.clientY;
       if (phaseRef.current === "cinematic") {
         event.preventDefault();
-        nudgeScroll(-dy * 0.0016);
+        nudgeScroll(-dy * 0.0012);
       } else if (phaseRef.current === "free-roam") {
         event.preventDefault();
         store.lookDelta.x += dx * TOUCH_LOOK_SENSITIVITY;
