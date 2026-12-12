@@ -102,7 +102,7 @@ export function CloudField({ puffCount }: CloudFieldProps) {
           float fbm(vec2 p) {
             float value = 0.0;
             float amplitude = 0.55;
-            for (int i = 0; i < 5; i++) {
+            for (int i = 0; i < 4; i++) {
               value += amplitude * noise(p);
               p = p * 2.03 + vec2(17.3, 9.1);
               amplitude *= 0.52;
@@ -116,8 +116,7 @@ export function CloudField({ puffCount }: CloudFieldProps) {
             // Elliptical falloff, eroded by noise so edges wisp away.
             float shape = 1.0 - smoothstep(0.08, 0.5, length(centred * vec2(1.0, 1.9)));
             float billow = fbm(uv * vec2(5.0, 3.2) + vSeed * 43.7);
-            float detail = fbm(uv * vec2(11.0, 7.0) - vSeed * 21.3);
-            float density = shape * smoothstep(0.28, 0.78, billow * 0.72 + detail * 0.42);
+            float density = shape * smoothstep(0.3, 0.8, billow * 1.08);
             float alpha = density * 0.85;
             if (alpha < 0.004) discard;
 

@@ -130,7 +130,7 @@ export function CameraRig() {
       // Integrate smoothed scroll toward the input target. Damping is
       // frame-rate independent and never restarts, so continuous
       // scrolling travels instead of oscillating.
-      const scrollDamping = 1 - Math.exp(-2.4 * dt);
+      const scrollDamping = 1 - Math.exp(-2.4 * Math.min(delta, 0.1));
       store.scrollSmoothed +=
         (store.scrollTarget - store.scrollSmoothed) * scrollDamping;
       if (Math.abs(store.scrollTarget - store.scrollSmoothed) < 0.0004) {

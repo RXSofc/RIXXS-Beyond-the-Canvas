@@ -114,12 +114,16 @@ export function ExplorationInput() {
     let touchId: number | null = null;
     let touchX = 0;
     let touchY = 0;
+    let touchVelocity = 0;
+    let lastTouchTime = 0;
     const onTouchStart = (event: TouchEvent) => {
       if (isUiTarget(event.target) || touchId !== null) return;
       const touch = event.changedTouches[0];
       touchId = touch.identifier;
       touchX = touch.clientX;
       touchY = touch.clientY;
+      touchVelocity = 0;
+      lastTouchTime = performance.now();
     };
     const onTouchMove = (event: TouchEvent) => {
       if (touchId === null) return;
@@ -133,6 +137,10 @@ export function ExplorationInput() {
       touchY = touch.clientY;
       if (phaseRef.current === "cinematic") {
         event.preventDefault();
+        const now = performance.now();
+        const elapsed = Math.max(1, now - lastTouchTime);
+        touchVelocity = (-dy / elapsed) * 16.7;
+        lastTouchTime = now;
         nudgeScroll(-dy * 0.00085);
       } else if (phaseRef.current === "free-roam") {
         event.preventDefault();
@@ -146,6 +154,10 @@ export function ExplorationInput() {
           (entry) => entry.identifier === touchId,
         )
       ) {
+        if (phaseRef.current === "cinematic" && Math.abs(touchVelocity) > 2) {
+          nudgeScroll(touchVelocity * 0.00085 * 14);
+        }
+        touchVelocity = 0;
         touchId = null;
       }
     };

@@ -78,9 +78,14 @@ export function ExperienceOverlay() {
   const activeDiscovery = activeDiscoveryId
     ? getDiscovery(activeDiscoveryId)
     : undefined;
+  const sequencePlace = sequence.includes("—")
+    ? sequence.split("—")[1].trim()
+    : null;
   const locationTitle =
-    locations.find((location) => location.id === activeLocation)?.title ??
-    "The Everdream";
+    mode === "cinematic" && sequencePlace
+      ? `The ${sequencePlace.replace(/^The /, "")}`
+      : (locations.find((location) => location.id === activeLocation)?.title ??
+        "The Everdream");
 
   return (
     <div
