@@ -25,9 +25,22 @@ export const cinematicPaths: Partial<Record<LocationId, readonly CinematicWaypoi
     // Sequence C — The Discovery: the colossal hand, then the gilded frame.
     { sequence: "C — The Discovery", position: [-5.8, 5.0, 13.5], lookAt: [-12.4, 5.4, 7.6], fov: 42 },
     { sequence: "C — The Discovery", position: [-2.9, 3.5, 5.2], lookAt: [0, 3.9, -2.4], fov: 43 },
-    // Sequence D — The Overview: pull wide, ready for free exploration.
+    // Sequence D — The Overview: pull wide, then leave the sanctuary.
     { sequence: "D — The Overview", position: [9.5, 8.0, 13.5], lookAt: [0, 3, -3], fov: 41 },
     { sequence: "D — The Overview", position: [13.5, 10.5, 22.5], lookAt: [0, 3, -4], fov: 40 },
+    // Sequence E — The Origin (west): who built this place.
+    { sequence: "E — The Origin", position: [-11, 8.5, 3], lookAt: [-24, 5.5, -14], fov: 41 },
+    { sequence: "E — The Origin", position: [-18.5, 7.5, -6], lookAt: [-24, 5.5, -14], fov: 42 },
+    // Sequence F — The Atelier (east): the three worlds on display.
+    { sequence: "F — The Atelier", position: [11, 9.5, 4], lookAt: [24, 6.5, -12], fov: 41 },
+    { sequence: "F — The Atelier", position: [18.5, 8.5, -4], lookAt: [24, 6.5, -12], fov: 42 },
+    // Sequence G — The Mindscape (high north-west): ideas in orbit.
+    { sequence: "G — The Mindscape", position: [-3, 15, -15], lookAt: [-13, 12.5, -29], fov: 42 },
+    { sequence: "G — The Mindscape", position: [-8.5, 13.5, -21.5], lookAt: [-13, 12.5, -29], fov: 43 },
+    // Sequence H — The Beyond (north-east): the portal, then farewell.
+    { sequence: "H — The Beyond", position: [3, 12, -17], lookAt: [13, 9.5, -32], fov: 42 },
+    { sequence: "H — The Beyond", position: [8.5, 10.5, -23.5], lookAt: [13, 9.5, -32], fov: 43 },
+    { sequence: "H — The Beyond", position: [0, 17, 36], lookAt: [0, 4, -12], fov: 40 },
   ],
 };
 

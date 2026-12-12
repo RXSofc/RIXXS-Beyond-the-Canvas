@@ -3,7 +3,6 @@
 import { useLayoutEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
-import { palette } from "@/lib/palette";
 import { mulberry32, range } from "@/lib/seeded-random";
 import { MarbleColumn } from "@/world/assets/architecture/MarbleColumn";
 import { useChampagneMaterial, useMarbleMaterial } from "@/world/materials/library";
@@ -110,7 +109,7 @@ export function ForegroundDrift() {
           color="#6E7690"
           roughness={1}
           transparent
-          opacity={0.5}
+          opacity={0.16}
           depthWrite={false}
         />
       </instancedMesh>

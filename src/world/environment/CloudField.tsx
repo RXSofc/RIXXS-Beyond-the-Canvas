@@ -9,62 +9,35 @@ interface CloudFieldProps {
   puffCount: number;
 }
 
-const LOBES_PER_CLOUD = 7;
-
 /**
- * Dusk clouds built the way real cumulus reads: every cloud is a
- * cluster of overlapping lobes (flat-ish base, domed top), rendered
- * in ONE instanced draw with a soft shader — fresnel edge fade so
- * silhouettes dissolve instead of ending in a hard pancake rim,
- * slate shadow underneath, amber rim where the low sun catches it.
+ * Dusk clouds as camera-facing billboards with procedural fbm noise
+ * eroding the alpha — soft, wispy edges and internal billow detail
+ * instead of solid geometry lobes, which read as balloons up close.
+ * One instanced draw call; per-instance seed gives every cloud its
+ * own shape. Colour is baked dusk shading: slate base, pale top,
+ * faint amber where the low sun catches the upper edge.
  */
 export function CloudField({ puffCount }: CloudFieldProps) {
   const meshRef = useRef<THREE.InstancedMesh>(null);
   const groupRef = useRef<THREE.Group>(null);
-  const total = puffCount * LOBES_PER_CLOUD;
 
-  const lobes = useMemo(() => {
+  const clouds = useMemo(() => {
     const random = mulberry32(112358);
-    const result: {
-      position: THREE.Vector3;
-      scale: THREE.Vector3;
-      tint: number;
-    }[] = [];
-    for (let cloud = 0; cloud < puffCount; cloud += 1) {
+    return Array.from({ length: puffCount }, (_, index) => {
       const angle = random() * Math.PI * 2;
-      const radius = range(random, 15, 46);
-      const below = cloud % 3 !== 0;
-      const centre = new THREE.Vector3(
-        Math.cos(angle) * radius,
-        below ? range(random, -10.5, -5) : range(random, 6.5, 13.5),
-        Math.sin(angle) * radius - 8,
-      );
-      const cloudScale = range(random, 1.6, 3.4);
-      for (let lobe = 0; lobe < LOBES_PER_CLOUD; lobe += 1) {
-        const isCore = lobe === 0;
-        const spread = isCore ? 0 : range(random, 0.55, 1.5) * cloudScale;
-        const theta = random() * Math.PI * 2;
-        const lobeRadius =
-          cloudScale * (isCore ? range(random, 0.95, 1.25) : range(random, 0.45, 0.85));
-        result.push({
-          position: new THREE.Vector3(
-            centre.x + Math.cos(theta) * spread,
-            centre.y +
-              (isCore
-                ? lobeRadius * 0.34
-                : range(random, -0.12, 0.3) * cloudScale),
-            centre.z + Math.sin(theta) * spread * 0.72,
-          ),
-          scale: new THREE.Vector3(
-            lobeRadius * range(random, 1.05, 1.4),
-            lobeRadius * range(random, 0.62, 0.85),
-            lobeRadius * range(random, 0.85, 1.15),
-          ),
-          tint: random(),
-        });
-      }
-    }
-    return result;
+      const radius = range(random, 17, 48);
+      const below = index % 3 !== 0;
+      return {
+        position: new THREE.Vector3(
+          Math.cos(angle) * radius,
+          below ? range(random, -11, -5.5) : range(random, 7, 14),
+          Math.sin(angle) * radius - 8,
+        ),
+        width: range(random, 9, 19),
+        height: range(random, 3.6, 7),
+        seed: random(),
+      };
+    });
   }, [puffCount]);
 
   const material = useMemo(
@@ -73,50 +46,89 @@ export function CloudField({ puffCount }: CloudFieldProps) {
         transparent: true,
         depthWrite: false,
         uniforms: {
-          sunDirection: {
-            value: new THREE.Vector3(0.72, 0.25, -0.36).normalize(),
-          },
-          shadowColor: { value: new THREE.Color("#3C4258") },
-          midColor: { value: new THREE.Color("#6E7690") },
-          litColor: { value: new THREE.Color("#B9B4C4") },
-          rimColor: { value: new THREE.Color("#E8A878") },
+          shadowColor: { value: new THREE.Color("#343A4E") },
+          midColor: { value: new THREE.Color("#5E657E") },
+          litColor: { value: new THREE.Color("#A8A4B8") },
+          rimColor: { value: new THREE.Color("#D89A70") },
+          fogColor: { value: new THREE.Color("#262040") },
         },
         vertexShader: /* glsl */ `
-          varying vec3 vNormal;
-          varying vec3 vWorldPos;
-          varying float vTint;
+          varying vec2 vUv;
+          varying float vSeed;
+          varying float vDistance;
           void main() {
+            vUv = uv;
             #ifdef USE_INSTANCING_COLOR
-              vTint = instanceColor.r;
+              vSeed = instanceColor.r;
             #else
-              vTint = 0.5;
+              vSeed = 0.5;
             #endif
-            vec4 worldPos = modelMatrix * instanceMatrix * vec4(position, 1.0);
-            vWorldPos = worldPos.xyz;
-            vNormal = normalize(mat3(modelMatrix) * mat3(instanceMatrix) * normal);
-            gl_Position = projectionMatrix * viewMatrix * worldPos;
+            vec3 centre = vec3(instanceMatrix[3]);
+            float width = length(vec3(instanceMatrix[0]));
+            float height = length(vec3(instanceMatrix[1]));
+            vec3 right = vec3(viewMatrix[0][0], viewMatrix[1][0], viewMatrix[2][0]);
+            vec3 up = vec3(viewMatrix[0][1], viewMatrix[1][1], viewMatrix[2][1]);
+            vec3 worldPos = centre
+              + right * position.x * width
+              + up * position.y * height;
+            vec4 mvPosition = viewMatrix * vec4(worldPos, 1.0);
+            vDistance = -mvPosition.z;
+            gl_Position = projectionMatrix * mvPosition;
           }
         `,
         fragmentShader: /* glsl */ `
-          uniform vec3 sunDirection;
           uniform vec3 shadowColor;
           uniform vec3 midColor;
           uniform vec3 litColor;
           uniform vec3 rimColor;
-          varying vec3 vNormal;
-          varying vec3 vWorldPos;
-          varying float vTint;
+          uniform vec3 fogColor;
+          varying vec2 vUv;
+          varying float vSeed;
+          varying float vDistance;
+
+          float hash(vec2 p) {
+            return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+          }
+          float noise(vec2 p) {
+            vec2 i = floor(p);
+            vec2 f = fract(p);
+            vec2 u = f * f * (3.0 - 2.0 * f);
+            return mix(
+              mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
+              mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+              u.y
+            );
+          }
+          float fbm(vec2 p) {
+            float value = 0.0;
+            float amplitude = 0.55;
+            for (int i = 0; i < 5; i++) {
+              value += amplitude * noise(p);
+              p = p * 2.03 + vec2(17.3, 9.1);
+              amplitude *= 0.52;
+            }
+            return value;
+          }
+
           void main() {
-            vec3 normal = normalize(vNormal);
-            vec3 viewDir = normalize(cameraPosition - vWorldPos);
-            float facing = abs(dot(viewDir, normal));
-            float alpha = smoothstep(0.0, 0.55, facing) * 0.94;
-            float diffuse = clamp(dot(normal, sunDirection) * 0.5 + 0.5, 0.0, 1.0);
-            vec3 color = mix(shadowColor, midColor, smoothstep(0.15, 0.65, diffuse));
-            color = mix(color, litColor, smoothstep(0.62, 0.95, diffuse) * 0.75);
-            float rim = pow(1.0 - facing, 2.6) * diffuse;
-            color += rimColor * rim * 0.55;
-            color *= 0.92 + vTint * 0.16;
+            vec2 uv = vUv;
+            vec2 centred = uv - 0.5;
+            // Elliptical falloff, eroded by noise so edges wisp away.
+            float shape = 1.0 - smoothstep(0.08, 0.5, length(centred * vec2(1.0, 1.9)));
+            float billow = fbm(uv * vec2(5.0, 3.2) + vSeed * 43.7);
+            float detail = fbm(uv * vec2(11.0, 7.0) - vSeed * 21.3);
+            float density = shape * smoothstep(0.28, 0.78, billow * 0.72 + detail * 0.42);
+            float alpha = density * 0.62;
+            if (alpha < 0.004) discard;
+
+            float topLight = clamp(uv.y * 0.75 + billow * 0.45, 0.0, 1.0);
+            vec3 color = mix(shadowColor, midColor, smoothstep(0.15, 0.6, topLight));
+            color = mix(color, litColor, smoothstep(0.62, 0.98, topLight) * 0.7);
+            color += rimColor * smoothstep(0.78, 1.0, uv.y) * density * 0.22;
+            // Melt into the dusk fog with distance.
+            float fogFactor = smoothstep(30.0, 95.0, vDistance);
+            color = mix(color, fogColor, fogFactor * 0.75);
+            alpha *= 1.0 - fogFactor * 0.45;
             gl_FragColor = vec4(color, alpha);
           }
         `,
@@ -130,15 +142,19 @@ export function CloudField({ puffCount }: CloudFieldProps) {
     const matrix = new THREE.Matrix4();
     const quaternion = new THREE.Quaternion();
     const color = new THREE.Color();
-    lobes.forEach((lobe, index) => {
-      matrix.compose(lobe.position, quaternion, lobe.scale);
+    clouds.forEach((cloud, index) => {
+      matrix.compose(
+        cloud.position,
+        quaternion,
+        new THREE.Vector3(cloud.width, cloud.height, 1),
+      );
       mesh.setMatrixAt(index, matrix);
-      color.setRGB(lobe.tint, lobe.tint, lobe.tint);
+      color.setRGB(cloud.seed, cloud.seed, cloud.seed);
       mesh.setColorAt(index, color);
     });
     mesh.instanceMatrix.needsUpdate = true;
     if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
-  }, [lobes]);
+  }, [clouds]);
 
   useFrame((state, delta) => {
     const group = groupRef.current;
@@ -151,12 +167,12 @@ export function CloudField({ puffCount }: CloudFieldProps) {
     <group ref={groupRef}>
       <instancedMesh
         ref={meshRef}
-        args={[undefined, undefined, total]}
+        args={[undefined, undefined, puffCount]}
         material={material}
         frustumCulled={false}
         renderOrder={-2}
       >
-        <sphereGeometry args={[1, 24, 18]} />
+        <planeGeometry args={[1, 1]} />
       </instancedMesh>
     </group>
   );
