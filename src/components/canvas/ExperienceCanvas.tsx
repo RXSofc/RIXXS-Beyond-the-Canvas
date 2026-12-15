@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { Canvas } from "@react-three/fiber";
-import { AdaptiveDpr } from "@react-three/drei";
+import { AdaptiveDpr, Environment } from "@react-three/drei";
+import { EffectComposer, Bloom, Vignette } from "@react-three/postprocessing";
+import { loadRealMarble } from "@/world/materials/library";
 import * as THREE from "three";
 import { sampleCinematicPath } from "@/camera/cinematic-path";
 import { detectQuality, qualityForTier } from "@/lib/quality";
@@ -65,6 +67,7 @@ export default function ExperienceCanvas() {
         far: 220,
       }}
       onCreated={({ camera }) => {
+        loadRealMarble();
         camera.lookAt(opening.lookAt);
         // First real frame is on its way; the intro gate may open.
         requestAnimationFrame(() =>
@@ -75,6 +78,23 @@ export default function ExperienceCanvas() {
       role="img"
     >
       <EverdreamScene quality={quality} />
+      {/* Real sunset HDRI (Poly Haven belfast_sunset, CC0) for PBR
+          reflections; background stays our dusk sky. */}
+      <Environment
+        files="https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/belfast_sunset_1k.hdr"
+        environmentIntensity={0.55}
+      />
+      {quality.shadows && (
+        <EffectComposer multisampling={0}>
+          <Bloom
+            intensity={0.85}
+            luminanceThreshold={0.55}
+            luminanceSmoothing={0.25}
+            mipmapBlur
+          />
+          <Vignette darkness={0.42} offset={0.22} />
+        </EffectComposer>
+      )}
       {/* Drops resolution under load instead of dropping frames. */}
       <AdaptiveDpr pixelated={false} />
     </Canvas>

@@ -130,3 +130,75 @@ export function useVeilMaterial(): THREE.MeshPhysicalMaterial {
     }),
   );
 }
+
+/**
+ * Real PBR marble (Poly Haven marble_01, CC0) streamed from their CDN
+ * and swapped into the shared marble materials once loaded — diffuse,
+ * OpenGL normal and roughness maps replace the procedural canvas.
+ */
+let realMarbleStarted = false;
+export function loadRealMarble() {
+  if (realMarbleStarted || typeof window === "undefined") return;
+  realMarbleStarted = true;
+  const base = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/marble_01";
+  const loader = new THREE.TextureLoader();
+  loader.setCrossOrigin("anonymous");
+  const load = (name: string, srgb: boolean) =>
+    new Promise<THREE.Texture>((resolve, reject) =>
+      loader.load(
+        `${base}/${name}`,
+        (texture) => {
+          texture.wrapS = THREE.RepeatWrapping;
+          texture.wrapT = THREE.RepeatWrapping;
+          texture.anisotropy = 8;
+          if (srgb) texture.colorSpace = THREE.SRGBColorSpace;
+          resolve(texture);
+        },
+        undefined,
+        reject,
+      ),
+    );
+  Promise.all([
+    load("marble_01_diff_1k.jpg", true),
+    load("marble_01_nor_gl_1k.jpg", false),
+    load("marble_01_rough_1k.jpg", false),
+  ])
+    .then(([diff, normal, rough]) => {
+      const targets: [string, string, number][] = [
+        ["ivory-marble-1", "#d8cbb2", 1],
+        ["ivory-marble-2", "#d8cbb2", 2],
+        ["ivory-marble-3", "#d8cbb2", 3],
+        ["pastel-marble-1", "#b6aec4", 1],
+        ["pastel-marble-2", "#b6aec4", 2],
+        ["aged-stone-1", "#9a8d76", 1],
+        ["aged-stone-2", "#9a8d76", 2],
+        ["aged-stone-3", "#9a8d76", 3],
+        ["fluted-marble", "#d8cbb2", 1],
+      ];
+      for (const [key, tint, repeat] of targets) {
+        const material = materialCache.get(key) as
+          | THREE.MeshStandardMaterial
+          | undefined;
+        if (!material) continue;
+        const map = diff.clone();
+        map.repeat.set(repeat, repeat);
+        map.needsUpdate = true;
+        const normalMap = normal.clone();
+        normalMap.repeat.set(repeat, repeat);
+        normalMap.needsUpdate = true;
+        const roughnessMap = rough.clone();
+        roughnessMap.repeat.set(repeat, repeat);
+        roughnessMap.needsUpdate = true;
+        material.map = map;
+        material.normalMap = normalMap;
+        material.normalScale = new THREE.Vector2(0.65, 0.65);
+        material.roughnessMap = roughnessMap;
+        material.bumpMap = null;
+        material.color = new THREE.Color(tint);
+        material.needsUpdate = true;
+      }
+    })
+    .catch(() => {
+      realMarbleStarted = false;
+    });
+}
