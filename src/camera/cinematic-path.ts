@@ -62,7 +62,12 @@ const builtPaths = new Map<LocationId, BuiltPath>();
 function buildPath(location: LocationId): BuiltPath {
   const cached = builtPaths.get(location);
   if (cached) return cached;
-  const waypoints = cinematicPaths[location];
+  // The tour lives under "the-awakening" and visits every location;
+  // any other location id falls back to it instead of throwing inside
+  // the render loop (which froze the journey at 41% when the nearest
+  // island centre flipped to The Origin mid-tour).
+  const waypoints =
+    cinematicPaths[location] ?? cinematicPaths["the-awakening"];
   if (!waypoints || waypoints.length < 2) {
     throw new Error(`No cinematic path defined for ${location}`);
   }
@@ -85,7 +90,8 @@ function buildPath(location: LocationId): BuiltPath {
   return built;
 }
 
-/** Sample the journey at progress 0..1 (arc-length parameterised). */
+/** Sample the journey at progress 0..1 (segment parameterised, so
+ * progress, sequence labels and waypoints stay in step). */
 export function sampleCinematicPath(
   location: LocationId,
   progress: number,
@@ -99,8 +105,8 @@ export function sampleCinematicPath(
     fov: 40,
     sequence: "",
   };
-  path.positionCurve.getPointAt(t, sample.position);
-  path.lookCurve.getPointAt(t, sample.lookAt);
+  path.positionCurve.getPoint(t, sample.position);
+  path.lookCurve.getPoint(t, sample.lookAt);
 
   // FOV + sequence from the surrounding waypoint segment.
   const segments = path.waypoints.length - 1;
@@ -129,7 +135,7 @@ export function nearestPathProgress(
   let bestDistance = Infinity;
   for (let i = 0; i <= samples; i += 1) {
     const t = i / samples;
-    path.positionCurve.getPointAt(t, point);
+    path.positionCurve.getPoint(t, point);
     const distance =
       (point.x - position.x) ** 2 + (point.y - position.y) ** 2 + (point.z - position.z) ** 2;
     if (distance < bestDistance) {

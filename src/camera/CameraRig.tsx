@@ -98,9 +98,9 @@ export function CameraRig() {
     } else if (phase === "returning-to-cinematic") {
       const progress =
         explorationStore.returnProgress ??
-        nearestPathProgress(activeLocation, camera.position);
+        nearestPathProgress("the-awakening", camera.position);
       explorationStore.returnProgress = null;
-      const sample = sampleCinematicPath(activeLocation, progress);
+      const sample = sampleCinematicPath("the-awakening", progress);
       const lookMatrix = new THREE.Matrix4().lookAt(
         sample.position,
         sample.lookAt,
@@ -137,7 +137,7 @@ export function CameraRig() {
         store.scrollSmoothed = store.scrollTarget;
       }
       const sample = sampleCinematicPath(
-        activeLocation,
+        "the-awakening",
         store.scrollSmoothed,
         sampleRef.current,
       );
@@ -206,7 +206,7 @@ export function CameraRig() {
         if (finish === "cinematic" && transition.syncProgress !== undefined) {
           syncScroll(transition.syncProgress);
           const sample = sampleCinematicPath(
-            activeLocation,
+            "the-awakening",
             transition.syncProgress,
             sampleRef.current,
           );
