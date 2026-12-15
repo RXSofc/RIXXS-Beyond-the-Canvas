@@ -13,6 +13,7 @@ import { Pediment } from "@/world/assets/architecture/Pediment";
 import { Grandeur } from "@/world/assets/architecture/Grandeur";
 import { Waterfalls } from "@/world/assets/surreal/Waterfalls";
 import { Braziers } from "@/world/assets/ornaments/Braziers";
+import { RealStatues } from "@/world/assets/sculptures/RealStatues";
 import { Staircase } from "@/world/assets/architecture/Staircase";
 import { Statue } from "@/world/assets/sculptures/Statue";
 import { Topiary } from "@/world/assets/architecture/Topiary";
@@ -181,6 +182,7 @@ export function TheAwakening() {
         <Grandeur />
         <Waterfalls />
         <Braziers />
+        <RealStatues />
 
         {/* Ornamental borders: dentils under the cornice, egg-and-dart on the podium */}
         <OrnamentalBorder position={[0, 5.62, 0.78]} length={13.8} style="dentil" />

@@ -56,7 +56,7 @@ export default function ExperienceCanvas() {
         antialias: true,
         powerPreference: "high-performance",
         toneMapping: THREE.ACESFilmicToneMapping,
-        toneMappingExposure: 1.2,
+        toneMappingExposure: 1.04,
       }}
       camera={{
         position: opening.position.toArray(),

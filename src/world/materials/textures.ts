@@ -1,7 +1,6 @@
 "use client";
 
 import * as THREE from "three";
-import { palette } from "@/lib/palette";
 import { mulberry32 } from "@/lib/seeded-random";
 
 /**
@@ -48,7 +47,7 @@ export function getMarbleTexture(tint: MarbleTint, repeat = 1): THREE.CanvasText
   const random = mulberry32(tint === "ivory" ? 20261211 : tint === "pastel" ? 112358 : 314159);
 
   ctx.fillStyle =
-    tint === "ivory" ? palette.ivory : tint === "pastel" ? "#F1E6F2" : "#E9DFCE";
+    tint === "ivory" ? "#C9BCA6" : tint === "pastel" ? "#B9B2C6" : "#B4A68F";
   ctx.fillRect(0, 0, size, size);
 
   // Broad tonal washes.
