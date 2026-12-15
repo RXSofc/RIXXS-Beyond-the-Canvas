@@ -10,6 +10,7 @@ import { GildedFrame } from "@/world/assets/ornaments/GildedFrame";
 import { MarbleArch } from "@/world/assets/architecture/MarbleArch";
 import { MarbleColumn } from "@/world/assets/architecture/MarbleColumn";
 import { Pediment } from "@/world/assets/architecture/Pediment";
+import { Grandeur } from "@/world/assets/architecture/Grandeur";
 import { Staircase } from "@/world/assets/architecture/Staircase";
 import { Statue } from "@/world/assets/sculptures/Statue";
 import { Topiary } from "@/world/assets/architecture/Topiary";
@@ -175,6 +176,7 @@ export function TheAwakening() {
 
         {/* Pediment crowning the front */}
         <Pediment position={[0, 6.28, 0.2]} width={13.6} height={2.0} depth={1.0} />
+        <Grandeur />
 
         {/* Ornamental borders: dentils under the cornice, egg-and-dart on the podium */}
         <OrnamentalBorder position={[0, 5.62, 0.78]} length={13.8} style="dentil" />
@@ -214,8 +216,8 @@ export function TheAwakening() {
         </group>
 
         {/* ---- Guardian statues + garden ---- */}
-        <Statue position={[-6.3, 0.6, 1.9]} rotationY={0.16} scale={1.18} winged />
-        <Statue position={[6.3, 0.6, 1.9]} rotationY={-0.16} scale={1.18} winged />
+        <Statue position={[-6.3, 0.6, 1.9]} rotationY={0.16} scale={1.45} winged />
+        <Statue position={[6.3, 0.6, 1.9]} rotationY={-0.16} scale={1.45} winged />
         <Statue position={[-3.35, 0.6, -4.6]} rotationY={0.35} scale={0.95} variant="muse" />
         <Statue position={[3.35, 0.6, -4.6]} rotationY={-0.35} scale={0.95} variant="oracle" />
         <Statue position={[-8.7, 0, 3.6]} rotationY={0.55} scale={1.05} variant="veiled" />
