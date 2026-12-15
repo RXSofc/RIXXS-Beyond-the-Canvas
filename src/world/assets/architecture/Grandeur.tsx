@@ -106,6 +106,36 @@ export function Grandeur() {
         </group>
       ))}
 
+      {/* ---- Arched bridges to the satellite islands ---- */}
+      {[
+        { position: [-11.2, 1.1, 2.6] as const, rotation: [0, 0.62, 0] as const },
+        { position: [11.4, 1.5, 1.2] as const, rotation: [0, -0.72, 0] as const },
+        { position: [-10.4, 0.2, -6.4] as const, rotation: [0, 1.15, 0] as const },
+        { position: [10.6, 0.5, -7.2] as const, rotation: [0, -1.2, 0] as const },
+      ].map((bridge, i) => (
+        <group key={i} position={[...bridge.position]} rotation={[...bridge.rotation]}>
+          <mesh material={marble} castShadow receiveShadow>
+            <boxGeometry args={[6.4, 0.28, 1.5]} />
+          </mesh>
+          <mesh material={champagne} position={[0, 0.52, 0.72]}>
+            <boxGeometry args={[6.4, 0.09, 0.09]} />
+          </mesh>
+          <mesh material={champagne} position={[0, 0.52, -0.72]}>
+            <boxGeometry args={[6.4, 0.09, 0.09]} />
+          </mesh>
+          {[-2.6, -1.3, 0, 1.3, 2.6].map((x) => (
+            <mesh key={x} material={marble} position={[x, 0.26, 0.72]}>
+              <cylinderGeometry args={[0.05, 0.05, 0.52, 8]} />
+            </mesh>
+          ))}
+          {[-2.6, -1.3, 0, 1.3, 2.6].map((x) => (
+            <mesh key={x} material={marble} position={[x, 0.26, -0.72]}>
+              <cylinderGeometry args={[0.05, 0.05, 0.52, 8]} />
+            </mesh>
+          ))}
+        </group>
+      ))}
+
       {/* ---- Gilded finials crowning the entablature ---- */}
       {[-6.5, -4.4, -2.3, 0, 2.3, 4.4, 6.5].map((x) => (
         <group key={x} position={[x, 6.35, 0.2]}>

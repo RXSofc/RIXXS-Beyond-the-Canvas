@@ -11,6 +11,8 @@ import { MarbleArch } from "@/world/assets/architecture/MarbleArch";
 import { MarbleColumn } from "@/world/assets/architecture/MarbleColumn";
 import { Pediment } from "@/world/assets/architecture/Pediment";
 import { Grandeur } from "@/world/assets/architecture/Grandeur";
+import { Waterfalls } from "@/world/assets/surreal/Waterfalls";
+import { Braziers } from "@/world/assets/ornaments/Braziers";
 import { Staircase } from "@/world/assets/architecture/Staircase";
 import { Statue } from "@/world/assets/sculptures/Statue";
 import { Topiary } from "@/world/assets/architecture/Topiary";
@@ -177,6 +179,8 @@ export function TheAwakening() {
         {/* Pediment crowning the front */}
         <Pediment position={[0, 6.28, 0.2]} width={13.6} height={2.0} depth={1.0} />
         <Grandeur />
+        <Waterfalls />
+        <Braziers />
 
         {/* Ornamental borders: dentils under the cornice, egg-and-dart on the podium */}
         <OrnamentalBorder position={[0, 5.62, 0.78]} length={13.8} style="dentil" />

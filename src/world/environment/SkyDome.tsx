@@ -46,6 +46,16 @@ export function SkyDome() {
             float sunAmount = max(dot(normalize(vWorldDirection), sunDirection), 0.0);
             color += sunColor * pow(sunAmount, 18.0) * 0.45;
             color += sunColor * pow(sunAmount, 220.0) * 0.8;
+            // Nebula wisps + starfield (reference sky).
+            vec3 dir = normalize(vWorldDirection);
+            float neb = sin(dir.x * 4.1 + dir.y * 6.3) * sin(dir.z * 5.2 - dir.y * 3.7);
+            neb = smoothstep(0.25, 0.95, neb) * smoothstep(-0.1, 0.45, dir.y);
+            color += vec3(0.16, 0.10, 0.30) * neb * 0.55;
+            color += vec3(0.30, 0.14, 0.10) * smoothstep(0.55, 1.0, neb) * 0.35;
+            vec3 cell = floor(dir * 160.0);
+            float starHash = fract(sin(dot(cell, vec3(12.9898, 78.233, 37.719))) * 43758.5453);
+            float star = smoothstep(0.997, 1.0, starHash) * smoothstep(0.02, 0.3, dir.y);
+            color += vec3(0.9, 0.92, 1.0) * star * 0.85;
             gl_FragColor = vec4(color, 1.0);
           }
         `,
