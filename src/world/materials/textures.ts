@@ -29,7 +29,7 @@ function toTexture(canvas: HTMLCanvasElement, repeat: number): THREE.CanvasTextu
   texture.wrapT = THREE.RepeatWrapping;
   texture.repeat.set(repeat, repeat);
   texture.colorSpace = THREE.SRGBColorSpace;
-  texture.anisotropy = 4;
+  texture.anisotropy = 8;
   return texture;
 }
 
@@ -43,7 +43,7 @@ export function getMarbleTexture(tint: MarbleTint, repeat = 1): THREE.CanvasText
   const cached = textureCache.get(key);
   if (cached) return cached;
 
-  const size = 512;
+  const size = 1024;
   const { canvas, ctx } = makeCanvas(size);
   const random = mulberry32(tint === "ivory" ? 20261211 : tint === "pastel" ? 112358 : 314159);
 
@@ -52,17 +52,19 @@ export function getMarbleTexture(tint: MarbleTint, repeat = 1): THREE.CanvasText
   ctx.fillRect(0, 0, size, size);
 
   // Broad tonal washes.
+  // Washes stay light stone tints regardless of the dusk palette —
+  // dark palette colours here turned the marble into a checkerboard.
   const washes =
     tint === "pastel"
-      ? [palette.softLilac, palette.cloudPink, palette.powderBlue, palette.dreamLavender]
-      : [palette.softLilac, palette.cloudPink, palette.champagne];
+      ? ["#CFC4E4", "#D8C9D9", "#BCCBDD", "#C9BDD8"]
+      : ["#D9CFBE", "#CFC2B2", "#D8BD91"];
   for (let i = 0; i < 52; i += 1) {
     const x = random() * size;
     const y = random() * size;
     const radius = 42 + random() * 160;
     const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
     const color = washes[Math.floor(random() * washes.length)];
-    gradient.addColorStop(0, `${color}${tint === "pastel" ? "66" : "4d"}`);
+    gradient.addColorStop(0, `${color}${tint === "pastel" ? "38" : "2e"}`);
     gradient.addColorStop(1, `${color}00`);
     ctx.fillStyle = gradient;
     ctx.beginPath();
@@ -78,7 +80,7 @@ export function getMarbleTexture(tint: MarbleTint, repeat = 1): THREE.CanvasText
     const length = 14 + random() * 42;
     const angle = random() * Math.PI * 2;
     const color = washes[Math.floor(random() * washes.length)];
-    ctx.strokeStyle = `${color}${random() > 0.5 ? "2e" : "1f"}`;
+    ctx.strokeStyle = `${color}${random() > 0.5 ? "1c" : "12"}`;
     ctx.lineWidth = 2.5 + random() * 5;
     ctx.beginPath();
     ctx.moveTo(x, y);
