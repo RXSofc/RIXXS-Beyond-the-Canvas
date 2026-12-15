@@ -77,7 +77,7 @@ export function FlowingFabric({
       }
     }
     positions.needsUpdate = true;
-    geometry.computeVertexNormals();
+    if (Math.floor(state.clock.elapsedTime * 20) % 3 === 0) geometry.computeVertexNormals();
   });
 
   return (

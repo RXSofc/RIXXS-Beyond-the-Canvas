@@ -2,7 +2,7 @@ import type { QualitySettings, QualityTier } from "@/types/experience";
 
 const PRESETS: Record<QualityTier, QualitySettings> = {
   low: { tier: "low", dpr: [1, 1.25], shadows: false, cloudPuffs: 48, sparkles: 60 },
-  medium: { tier: "medium", dpr: [1, 1.5], shadows: true, cloudPuffs: 84, sparkles: 120 },
+  medium: { tier: "medium", dpr: [1, 1.25], shadows: true, cloudPuffs: 64, sparkles: 90 },
   high: { tier: "high", dpr: [1, 1.75], shadows: true, cloudPuffs: 128, sparkles: 200 },
 };
 

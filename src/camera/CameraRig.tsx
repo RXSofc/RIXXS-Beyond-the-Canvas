@@ -170,7 +170,7 @@ export function CameraRig() {
       perspective.updateProjectionMatrix();
 
       scratch.reportTimer += dt;
-      if (scratch.reportTimer > 0.12) {
+      if (scratch.reportTimer > 0.3) {
         scratch.reportTimer = 0;
         reportJourney(store.scrollSmoothed, sample.sequence);
       }

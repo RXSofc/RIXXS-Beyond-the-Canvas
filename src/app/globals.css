@@ -75,3 +75,8 @@ canvas {
   .panel-in, .prompt-in, .intro-rise, .loading-drift { animation: none; }
   * { transition-duration: 0.01ms !important; }
 }
+
+/* Backdrop blur over a live WebGL canvas hitches phone GPUs. */
+@media (pointer: coarse) {
+  .backdrop-blur-md, .backdrop-blur-xl { backdrop-filter: none; -webkit-backdrop-filter: none; }
+}

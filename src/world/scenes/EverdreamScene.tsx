@@ -52,6 +52,8 @@ export function EverdreamScene({ quality }: { quality: QualitySettings }) {
         opacity={0.7}
       />
       <ContactShadows
+        frames={1}
+        resolution={256}
         position={[0, -5.6, 0]}
         opacity={0.2}
         scale={34}
